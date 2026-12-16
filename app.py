@@ -124,7 +124,7 @@ if st.button("Predict House Value", type= 'primary'):
     )
 
     st.caption(
-        "This ia a model estimate based on the historical data"
+        "This is a model estimate based on the historical data"
     )
     st.badge("California Housing Database")
 
