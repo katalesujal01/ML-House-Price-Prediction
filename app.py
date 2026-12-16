@@ -13,7 +13,7 @@ if not os.path.exists("Model/best_model.pkl"):
     st.error("Model not found. First run: Python train.py")
     st.stop()
 
-mode = joblib.load("Model/best_model.pkl")
+model = joblib.load("Model/best_model.pkl")
 info = joblib.load("Model/model_info.pkl")
 
 df = pd.read_csv("data/housing.csv")
@@ -21,7 +21,7 @@ df = pd.read_csv("data/housing.csv")
 st.title("🏡 House Price Prediction 🏡")
 
 st.write(
-    "Enter Housing And Location Detials To Get You House Price."
+    "Enter Housing & Location Detials To Get You House Price."
 )
 
 st.write(
@@ -105,7 +105,44 @@ input_data = pd.DataFrame([{
     "housing_median_age": housing_median_age,
     "total_rooms": total_rooms,
     "total_bedrooms": total_bedrooms,
+    "population": population,
     "households": households,
     "median_income": median_income,
     "ocean_proximity": ocean_proximity
 }])
+
+st.divider()
+
+if st.button("Predict House Value", type= 'primary'):
+    prediction = model.predict(input_data)[0]
+
+    st.success("Prediction completed!")
+
+    st.metric(
+        label = "Estimated Median House Price",
+        value = f"${prediction: ,.2f}"
+    )
+
+    st.caption(
+        "This ia a model estimate based on the historical data"
+    )
+    st.badge("California Housing Database")
+
+st.divider()
+
+st.subheader("Model Performance Comparision")
+
+results = info["results"]
+
+st.dataframe(
+    results,
+    use_container_width = True,
+    hide_index = True
+)
+
+st.bar_chart(
+    results.set_index("Model")["RMSE"]
+)
+
+st.subheader("Dataset Preview")
+st.dataframe(df, use_container_width = True)
